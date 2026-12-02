@@ -5,7 +5,7 @@ char Water::getSymbol() const {
 }
 
 const char* Water::getColor() const {
-    return "\033[34m";
+    return "\033[48;5;25m";
 }
 
 char Desert::getSymbol() const {
@@ -13,7 +13,7 @@ char Desert::getSymbol() const {
 }
 
 const char* Desert::getColor() const {
-    return "\033[33m";
+    return "\033[48;5;221m";
 }
 
 
@@ -22,7 +22,7 @@ char Plains::getSymbol() const {
 }
 
 const char* Plains::getColor() const {
-    return "\033[92m";
+    return "\033[48;5;113m";
 }
 
 
@@ -31,7 +31,7 @@ char Forest::getSymbol() const {
 }
 
 const char* Forest::getColor() const {
-    return "\033[32m";
+    return "\033[48;5;22m";
 }
 
 
@@ -40,5 +40,5 @@ char Mountain::getSymbol() const {
 }
 
 const char* Mountain::getColor() const {
-    return "\033[37m";
+    return "\033[48;5;250m";
 }

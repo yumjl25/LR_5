@@ -1,29 +1,88 @@
 #include <iostream>
-#include "PerlinNoise.hpp"
-#include "TerrainFactory.hpp"
+#include <limits>
+#include "WorldMap.hpp"
+
+using namespace std;
+
+
+void clearInput(){
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
 
 int main() {
-    PerlinNoise perlin(42);
+    int choice;
+    bool running = true;
 
-    int width = 60;
-    int height = 25;
-    double scale = 0.1;
+    while (running){
+        cout << "\nWORLD MAP GENERATOR\n";
+        cout << "1. Generate map" << endl;
+        cout << "0. Exit" << endl;
+        cout << "Choice: ";
 
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            double value = perlin.noise(
-                x * scale,
-                y * scale
-            );
+        if (!(cin >> choice)){
+            if (cin.eof()){
+                break;
+            }
 
-            Terrain* terrain = TerrainFactory::create(value);
-
-            std::cout << terrain->getColor() << terrain->getSymbol();
-
-            delete terrain;
+            clearInput();
+            cout << "Invalid input" << endl;
+            continue;
         }
 
-        std::cout << "\033[0m\n";
+        switch (choice){
+            case 1: {
+                int width, height;
+                unsigned int seed;
+                double scale;
+
+                cout << "Enter width and height: ";
+
+                if (!(cin >> width >> height)){
+                    clearInput();
+                    cout << "Invalid size" << endl;
+                    break;
+                }
+
+                cout << "Enter seed: ";
+
+                if (!(cin >> seed)){
+                    clearInput();
+                    cout << "Invalid seed" << endl;
+                    break;
+                }
+
+                cout << "Enter scale (0 < scale <= 1): ";
+
+                if (!(cin >> scale)){
+                    clearInput();
+                    cout << "Invalid scale" << endl;
+                    break;
+                }
+
+                try{
+                    WorldMap map(width, height, seed);
+
+                    map.generate(scale);
+                    map.draw();
+                    map.drawLegend();
+
+                }catch (const exception& e){
+                    cout << "Error: " << e.what() << endl;
+                }
+
+                break;
+            }
+
+            case 0:
+                running = false;
+                cout << "Goodbye!" << endl;
+                break;
+
+            default:
+                cout << "Unknown command" << endl;
+                break;
+        }
     }
 
     return 0;
